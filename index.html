@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeadScape Pro — FieldSite Systems</title>
+  <meta name="description" content="50 qualified home service leads delivered every week. We find businesses and property managers who need your service." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0a0a0b;
+      color: #e4e4e7;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Nav */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,10,11,0.85); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 1rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    nav .logo { font-weight: 700; font-size: 1.1rem; color: #fff; }
+    nav .logo span { color: #22c55e; }
+    nav a.cta-small {
+      background: #22c55e; color: #0a0a0b; text-decoration: none;
+      padding: 0.5rem 1.25rem; border-radius: 0.4rem; font-weight: 600; font-size: 0.875rem;
+      transition: background 0.2s;
+    }
+    nav a.cta-small:hover { background: #16a34a; }
+
+    /* Sections */
+    section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+
+    /* Hero */
+    .hero { padding-top: 8rem; text-align: center; }
+    .hero .badge {
+      display: inline-block; background: rgba(34,197,94,0.1); color: #22c55e;
+      padding: 0.35rem 1rem; border-radius: 2rem; font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.3px; margin-bottom: 1.5rem; border: 1px solid rgba(34,197,94,0.2);
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 800; line-height: 1.1; color: #fff;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 span { color: #22c55e; }
+    .hero p {
+      font-size: 1.15rem; color: #a1a1aa; max-width: 680px; margin: 0 auto 2rem;
+    }
+    .hero .cta-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .cta-primary {
+      background: #22c55e; color: #0a0a0b; border: none;
+      padding: 0.9rem 2rem; border-radius: 0.5rem; font-weight: 700; font-size: 1rem;
+      cursor: pointer; text-decoration: none; display: inline-block;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .cta-primary:hover { background: #16a34a; transform: translateY(-1px); }
+    .cta-secondary {
+      background: transparent; color: #e4e4e7; border: 1px solid rgba(255,255,255,0.15);
+      padding: 0.9rem 2rem; border-radius: 0.5rem; font-weight: 600; font-size: 1rem;
+      cursor: pointer; text-decoration: none; display: inline-block;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .cta-secondary:hover { border-color: rgba(255,255,255,0.35); color: #fff; }
+
+    .hero-stats {
+      display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+      margin-top: 3.5rem; padding-top: 2.5rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .hero-stats .stat { text-align: center; }
+    .hero-stats .stat .num {
+      font-size: 1.75rem; font-weight: 800; color: #fff; display: block;
+    }
+    .hero-stats .stat .label { font-size: 0.85rem; color: #71717a; }
+
+    /* How It Works */
+    .hiw { text-align: center; }
+    .hiw h2, .pricing h2, .faq h2 {
+      font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 700; color: #fff;
+      margin-bottom: 0.75rem;
+    }
+    .hiw > .sub, .pricing > .sub { color: #71717a; margin-bottom: 3rem; font-size: 1rem; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; }
+    .step { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 0.75rem; padding: 2rem; text-align: left; }
+    .step .num { font-size: 0.75rem; font-weight: 700; color: #22c55e; letter-spacing: 1px; margin-bottom: 0.5rem; display: block; }
+    .step h3 { color: #fff; font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .step p { font-size: 0.9rem; color: #a1a1aa; }
+
+    /* What You Get */
+    .deliverable {
+      background: rgba(34,197,94,0.03); border: 1px solid rgba(34,197,94,0.12);
+      border-radius: 1rem; padding: 3rem; margin: 3rem 0;
+      text-align: center;
+    }
+    .deliverable h3 { color: #fff; font-size: 1.3rem; margin-bottom: 1.5rem; }
+    .deliverable-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; text-align: left; }
+    .deliverable-grid .item { padding: 1rem; background: rgba(255,255,255,0.02); border-radius: 0.5rem; }
+    .deliverable-grid .item .icon { font-size: 1.5rem; margin-bottom: 0.3rem; display: block; }
+    .deliverable-grid .item .label { font-size: 0.9rem; color: #d4d4d8; }
+    .deliverable-grid .item .desc { font-size: 0.8rem; color: #71717a; }
+
+    /* Pricing */
+    .pricing { text-align: center; }
+    .pricing-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+    .pricing-card {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 1rem; padding: 2.5rem 2rem; text-align: left;
+      transition: border-color 0.2s;
+    }
+    .pricing-card.featured {
+      background: rgba(34,197,94,0.04); border-color: rgba(34,197,94,0.25);
+      position: relative;
+    }
+    .pricing-card.featured::before {
+      content: "Best Value"; position: absolute; top: -0.75rem; right: 1.5rem;
+      background: #22c55e; color: #0a0a0b; font-size: 0.7rem; font-weight: 700;
+      padding: 0.2rem 0.75rem; border-radius: 1rem; letter-spacing: 0.5px;
+    }
+    .pricing-card .plan { font-size: 0.8rem; font-weight: 600; color: #22c55e; letter-spacing: 1px; }
+    .pricing-card h3 { color: #fff; font-size: 1.1rem; margin: 0.5rem 0; }
+    .pricing-card .price { font-size: 2.5rem; font-weight: 800; color: #fff; margin: 0.75rem 0; }
+    .pricing-card .price span { font-size: 1rem; font-weight: 400; color: #71717a; }
+    .pricing-card ul { list-style: none; margin: 1.25rem 0; }
+    .pricing-card ul li { padding: 0.35rem 0; font-size: 0.9rem; color: #a1a1aa; }
+    .pricing-card ul li::before { content: "✓ "; color: #22c55e; font-weight: 700; }
+    .pricing-card .cta-primary { width: 100%; text-align: center; font-size: 0.9rem; }
+
+    /* FAQ */
+    .faq { max-width: 750px; }
+    .faq-item { border-bottom: 1px solid rgba(255,255,255,0.06); padding: 1.25rem 0; }
+    .faq-item h3 { color: #fff; font-size: 1rem; margin-bottom: 0.35rem; cursor: pointer; }
+    .faq-item p { font-size: 0.9rem; color: #a1a1aa; }
+
+    /* Footer */
+    footer { text-align: center; padding: 3rem 2rem; color: #52525b; font-size: 0.8rem; border-top: 1px solid rgba(255,255,255,0.06); }
+    footer span { color: #22c55e; }
+
+    /* Responsive tweaks */
+    @media (max-width: 640px) {
+      section { padding: 3rem 1.25rem; }
+      .hero { padding-top: 6rem; }
+      .deliverable { padding: 2rem 1.25rem; }
+      .steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">FieldSite <span>Systems</span></div>
+    <a href="#pricing" class="cta-small">Get Leads →</a>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="badge">Now Serving Home Service Pros</div>
+    <h1>50 Qualified Leads.<br /><span>Every Monday.</span></h1>
+    <p>
+      Stop burning cash on Yelp and Google Ads fighting 20 other companies for the same homeowner.
+      We find commercial accounts, property managers, and contract-ready leads you can call today.
+    </p>
+    <div class="cta-row">
+      <a href="#pricing" class="cta-primary">See Plans & Pricing</a>
+      <a href="#how" class="cta-secondary">How It Works</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="num">50</span><span class="label">Leads / Week</span></div>
+      <div class="stat"><span class="num">5+</span><span class="label">Sources Scraped</span></div>
+      <div class="stat"><span class="num">100%</span><span class="label">Digital Delivery</span></div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="hiw" id="how">
+    <h2>How It Works</h2>
+    <p class="sub">You tell us your niche. We build a custom lead engine. Leads show up every week.</p>
+    <div class="steps">
+      <div class="step">
+        <span class="num">STEP 1</span>
+        <h3>Tell Us Your Zone</h3>
+        <p>Plumbing in Phoenix? HVAC in Dallas? Pool service in Tampa? We target your exact niche and radius.</p>
+      </div>
+      <div class="step">
+        <span class="num">STEP 2</span>
+        <h3>We Build Your Engine</h3>
+        <p>Our AI scrapes 5+ sources—Maps, permit records, property databases, directories—and cross-references every lead.</p>
+      </div>
+      <div class="step">
+        <span class="num">STEP 3</span>
+        <h3>Leads Hit Your Inbox</h3>
+        <p>A clean Google Sheet lands every Monday. Names, numbers, addresses, trigger events. Ready to call.</p>
+      </div>
+    </div>
+
+    <div class="deliverable">
+      <h3>What's in Your Lead Sheet</h3>
+      <div class="deliverable-grid">
+        <div class="item"><span class="icon">🏢</span><span class="label">Business Name</span><span class="desc">Company or property name</span></div>
+        <div class="item"><span class="icon">📞</span><span class="label">Phone</span><span class="desc">Direct line, verified</span></div>
+        <div class="item"><span class="icon">📍</span><span class="label">Address</span><span class="desc">Full location</span></div>
+        <div class="item"><span class="icon">🎯</span><span class="label">Need Signal</span><span class="desc">Why they need your service</span></div>
+        <div class="item"><span class="icon">📊</span><span class="label">Score</span><span class="desc">Lead quality rating</span></div>
+        <div class="item"><span class="icon">📋</span><span class="label">Source</span><span class="desc">Where we found them</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing" id="pricing">
+    <h2>Simple Pricing</h2>
+    <p class="sub">No contracts. No setup fees. Cancel anytime.</p>
+    <div class="pricing-cards">
+      <div class="pricing-card">
+        <div class="plan">STARTER</div>
+        <h3>Weekly Flow</h3>
+        <div class="price">$497 <span>/mo</span></div>
+        <ul>
+          <li>50 qualified leads per week</li>
+          <li>1 niche + 1 metro area</li>
+          <li>Weekly Google Sheet delivery</li>
+          <li>Cancel anytime</li>
+        </ul>
+        <a href="#" class="cta-primary" onclick="alert('Email fieldsite.systems@gmail.com to start.')">Start Weekly →</a>
+      </div>
+      <div class="pricing-card featured">
+        <div class="plan">PRO</div>
+        <h3>Market Entry</h3>
+        <div class="price">$997 <span>one-time</span></div>
+        <ul>
+          <li>200-lead deep dive list</li>
+          <li>Full market analysis included</li>
+          <li>Covers entire metro area</li>
+          <li>Ideal for new market entry</li>
+        </ul>
+        <a href="#" class="cta-primary" onclick="alert('Email fieldsite.systems@gmail.com to start.')">Get the List →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <h2>Common Questions</h2>
+    <div class="faq-item">
+      <h3>What makes these leads different from Yelp or Angi?</h3>
+      <p>Yelp and Angi charge you per lead and you compete with 10+ other companies for the same person. Our leads are businesses and property managers who aren't shopping around yet — you call them first.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What kind of leads do you find?</h3>
+      <p>Commercial property managers needing service contracts, HOAs looking for vendors, businesses that recently fired their provider (negative review signals), new construction permits, and real estate agents needing referral partners.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How do you qualify the leads?</h3>
+      <p>We cross-reference across 5+ sources, verify phone numbers and addresses, and add a qualification score based on how strong the need signal is. You get clean data, not random phone numbers.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I change my niche or area?</h3>
+      <p>Yes. One niche and metro area per plan. If you want multiple, we can stack plans or build a custom scope.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How do I cancel?</h3>
+      <p>Email us. No hoops, no phone calls, no retention scripts. We'll turn off the engine and you're done.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>FieldSite Systems — A service of Automation AI Service LLC</p>
+    <p>Leads delivered by <span>Hermes</span> AI. Human oversight on every batch.</p>
+  </footer>
+
+</body>
+</html>
